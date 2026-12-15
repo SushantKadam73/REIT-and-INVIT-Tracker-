@@ -1,31 +1,43 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="border-t border-border mt-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-xs text-muted-foreground space-y-3">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 py-8 text-xs text-muted-foreground space-y-3">
         <p className="font-medium text-foreground">
-          Not investment advice.
+          Educational tool — not investment or tax advice.
         </p>
         <p>
-          This site is an educational tool built by an independent developer. It is not
-          registered with SEBI as an investment adviser or research analyst. Nothing here is a
-          recommendation to buy or sell any security. REITs and InvITs carry market risk — read
-          the trust&apos;s official disclosures and consult a registered advisor before investing.
+          This site is an independent educational resource. It is not registered with SEBI as an
+          investment adviser or research analyst, and nothing here is a recommendation to buy, hold,
+          or sell any security. REITs and InvITs carry market, interest-rate, occupancy/traffic, and
+          leverage risks — read each trust&apos;s official disclosures and consult a registered
+          advisor or Chartered Accountant before acting.
         </p>
         <p>
-          Prices are end-of-day (EOD), sourced from BSE India&apos;s public API, and refreshed
-          nightly. Fundamentals and distribution data come from official trust investor-relations
-          pages and exchange filings — each figure carries an &quot;as of&quot; date and source
-          link. Data may be stale or contain errors; verify before relying on it.
+          <strong>Data provenance &amp; delayed EOD pricing:</strong> Stored reference prices are
+          delayed end-of-day (EOD) closes from Upstox v2 historical-candle snapshots (when refreshed;
+          never live or intraday quotes). Public redistribution of exchange quotes is restricted under
+          Upstox API terms and NSE Data &amp; Analytics / BSE Information Products licensing tariffs —
+          you can override any reference price locally in your browser to evaluate yields and P/NAV.
         </p>
         <p>
-          No live prices are shown because real-time exchange data requires a paid
-          redistribution licence from NSE Data &amp; Analytics / BSE Information Products.
+          Distributions, component splits, NAV, LTV, occupancy/concession life, and NDCF metrics
+          are compiled from official trust investor-relations disclosures, exchange outcome filings,
+          annual Form 77 (ex-Form 64B) tax reconciliations, and IRA / BIA data — each with an
+          explicit &quot;as of&quot; date and source link.
+        </p>
+        <p>
+          <strong>Privacy:</strong> Portfolio simulator entries are stored strictly in your
+          browser&apos;s <code className="text-foreground">localStorage</code> (key{" "}
+          <code className="text-foreground">reit_invit_portfolio_v1</code>) — no accounts, no
+          cookies, and nothing is sent to any server.
         </p>
         <p className="pt-2">
-          © {new Date().getFullYear()} REIT/InvIT Tracker India · Data as of nightly refresh ·{" "}
-          <a href="/methodology/" className="underline hover:text-foreground">
-            Methodology &amp; sources
-          </a>
+          © {new Date().getFullYear()} REIT/InvIT Tracker India ·{" "}
+          <Link href="/methodology/" className="underline hover:text-foreground">
+            Methodology, SEBI circulars &amp; sources
+          </Link>
         </p>
       </div>
     </footer>

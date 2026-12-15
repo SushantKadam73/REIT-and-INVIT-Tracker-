@@ -20,44 +20,69 @@ jobs:
     env:
       UPSTOX_ANALYTICS_TOKEN: ${{ secrets.UPSTOX_ANALYTICS_TOKEN || secrets.UPSTOX_API_KEY }}
       ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PRICE_FEED_ENABLED: ${{ vars.PRICE_FEED_ENABLED || 'true' }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-           # poppler-utils provides pdftotext for PDF parsing; pdf-parse is the fallback.
+
+      # poppler-utils provides pdftotext for PDF parsing; pdf-parse is the fallback.
       - name: Install PDF tooling
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           npm install --no-save pdf-parse
 
-      # Every step is allowed to fail without failing the job: the site serves
-      # last-good committed data, and notify.mjs reports what went wrong.
-      - name: Refresh EOD prices (Upstox Analytics token)
+      - name: Refresh EOD prices (Upstox Analytics token / licensing guard)
+        id: prices
         continue-on-error: true
         run: node scripts/refresh-prices.mjs
 
-      - name: Discover new trusts + distribution filings (NSE)
+      - name: Discover new candidates + distribution filings (NSE)
+        id: discover
         continue-on-error: true
         run: node scripts/discover.mjs
 
-      - name: Parse distribution PDFs
+      - name: Parse HTML IR tables & queued distribution PDFs
+        id: parse
         continue-on-error: true
         run: node scripts/parse-distributions.mjs
 
       - name: Cross-check fundamentals (Upstox by ISIN)
+        id: fundamentals
         continue-on-error: true
         run: node scripts/fundamentals.mjs
-      - name: Validate data
-        continue-on-error: true
-        run: node scripts/validate-data.mjs
+
+      # Hard publish gate: never mask validation failures.
+      - name: Validate data (strict gate)
+        id: validate
+        run: node scripts/validate-data.mjs --strict
 
       - name: Send alerts (if any)
         if: always()
+        env:
+          STAGE_VALIDATE: ${{ steps.validate.outcome }}
         run: node scripts/notify.mjs
 
+      - name: Record stage outcomes summary
+        if: always()
+        run: |
+          {
+            echo "### Nightly Data Refresh Summary"
+            echo "| Stage | Outcome |"
+            echo "| :--- | :--- |"
+            echo "| Prices | ${{ steps.prices.outcome }} |"
+            echo "| Discover | ${{ steps.discover.outcome }} |"
+            echo "| Parse Distributions | ${{ steps.parse.outcome }} |"
+            echo "| Fundamentals | ${{ steps.fundamentals.outcome }} |"
+            echo "| Strict Validation | ${{ steps.validate.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit updated data
+        if: success()
         shell: bash
         run: |
           set -euo pipefail
@@ -65,8 +90,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Do not publish data that fails validation.
-          node scripts/validate-data.mjs
+          # Hard gate before staging data/
+          node scripts/validate-data.mjs --strict
 
           git add data/
           if git diff --cached --quiet; then
@@ -82,7 +107,7 @@ jobs:
             conflicts="$(git diff --name-only --diff-filter=U)"
 
             # Only alerts can be automatically merged here.
-                        # Conflicting financial data must never be silently overwritten.
+            # Conflicting financial data must never be silently overwritten.
             if [ "$conflicts" != "data/alerts.json" ]; then
               echo "::error::Rebase failed or financial data conflicts require review."
               printf '%s\n' "$conflicts"
@@ -105,13 +130,17 @@ jobs:
                   raise ValueError("Expected alerts.json to contain an array")
               return value
 
-                        merged = []
+          merged = []
           seen = set()
           for alert in read_stage(2) + read_stage(3):
-              key = json.dumps(alert, sort_keys=True, ensure_ascii=False)
+              if not isinstance(alert, dict):
+                  continue
+              key = alert.get("key") or f"{alert.get('type', '')}::{' '.join(str(alert.get('message', '')).split())}"
               if key not in seen:
                   seen.add(key)
                   merged.append(alert)
+
+          merged = merged[-25:]
 
           Path("data/alerts.json").write_text(
               json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
@@ -127,6 +156,6 @@ jobs:
             GIT_EDITOR=true git rebase --continue
           fi
 
-          # Revalidate the combined result before publishing.
-          node scripts/validate-data.mjs
+          # Revalidate the combined result strictly before pushing to main.
+          node scripts/validate-data.mjs --strict
           git push origin HEAD:main

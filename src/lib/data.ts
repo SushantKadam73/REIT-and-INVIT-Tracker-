@@ -3,6 +3,8 @@
 // so we import the JSON directly — it gets bundled at build time.
 // The nightly GitHub Action updates these JSON files and triggers a rebuild.
 
+import { existsSync, readFileSync } from "fs";
+import { join } from "path";
 import universeJson from "../../data/trusts.json";
 import pricesJson from "../../data/prices.json";
 import distributionsJson from "../../data/distributions.json";
@@ -13,12 +15,60 @@ import type {
   Distribution,
   Fundamentals,
   Trust,
+  TrustType,
   TrustData,
   PricePoint,
+  CandidateTrust,
+  CandidateStatus,
+  CandidatesFile,
 } from "./types";
 
+const ISIN_RE = /^INE[0-9A-Z]{8}[0-9]$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Strict retail approval gate.
+ * Excludes needsReview stubs, unapproved/excluded statuses, invalid ISINs, and non-lot-1 trusts.
+ */
+export function isApprovedTrust(t: Trust | null | undefined): t is Trust {
+  if (!t || typeof t !== "object") return false;
+  if (t.needsReview === true) return false;
+  if (t.status != null && t.status !== "approved") return false;
+  if (typeof t.isin !== "string" || !ISIN_RE.test(t.isin)) return false;
+  if (typeof t.nseSymbol !== "string" || t.nseSymbol.trim().length === 0) return false;
+  if (typeof t.name !== "string" || t.name.trim().length === 0) return false;
+  if (t.type !== "REIT" && t.type !== "InvIT") return false;
+  if (typeof t.listedDate !== "string" || !ISO_DATE_RE.test(t.listedDate)) return false;
+  if (t.lotSize !== 1) return false;
+  return true;
+}
+
+export function filterApprovedTrusts(list: readonly Trust[]): Trust[] {
+  return (list || []).filter(isApprovedTrust);
+}
+
+export function resolveApprovedTrust(
+  list: readonly Trust[],
+  symbolOrIsin: string
+): Trust | undefined {
+  if (!symbolOrIsin || typeof symbolOrIsin !== "string") return undefined;
+  const needle = symbolOrIsin.trim().toUpperCase();
+  if (!needle) return undefined;
+  return filterApprovedTrusts(list).find(
+    (t) =>
+      t.nseSymbol.toUpperCase() === needle ||
+      t.isin.toUpperCase() === needle
+  );
+}
+
+export function buildStaticTrustParams(
+  list: readonly Trust[] = trusts
+): { symbol: string }[] {
+  return filterApprovedTrusts(list).map((t) => ({ symbol: t.nseSymbol }));
+}
+
 export const universe = universeJson as unknown as Universe;
-export const trusts: Trust[] = universe.universe;
+export const trusts: Trust[] = filterApprovedTrusts(universe.universe || []);
 
 // NOTE on keying: prices.json and data/history/* are keyed by ISIN, but
 // distributions.json and fundamentals.json are keyed by NSE symbol.
@@ -49,13 +99,12 @@ const historyMap: Record<string, () => Promise<PricePoint[]>> = {
 };
 
 export function getTrust(symbolOrIsin: string): Trust | undefined {
-  if (!symbolOrIsin) return undefined;
-  const needle = symbolOrIsin.toUpperCase();
-  return trusts.find(
-    (t) =>
-      (t.nseSymbol && t.nseSymbol.toUpperCase() === needle) ||
-      (t.isin && t.isin === symbolOrIsin)
-  );
+  return resolveApprovedTrust(trusts, symbolOrIsin);
+}
+
+/** Canonical params for Next.js generateStaticParams — strictly approved trusts only. */
+export function getStaticTrustParams(): { symbol: string }[] {
+  return buildStaticTrustParams(trusts);
 }
 
 /** Synchronous access to everything except price history. */
@@ -76,19 +125,82 @@ export async function getTrustDataAsync(symbolOrIsin: string): Promise<TrustData
   const base = getTrustData(symbolOrIsin);
   if (!base) return undefined;
   const loader = historyMap[base.trust.isin];
-  const history = loader ? await loader() : [];
-  return { ...base, history };
+  if (loader) {
+    const history = await loader();
+    return { ...base, history };
+  }
+  try {
+    const fallbackPath = join(process.cwd(), "data", "history", `${base.trust.isin}.json`);
+    if (existsSync(fallbackPath)) {
+      const history = JSON.parse(readFileSync(fallbackPath, "utf8")) as PricePoint[];
+      return { ...base, history: Array.isArray(history) ? history : [] };
+    }
+  } catch {
+    /* ignore missing fallback history */
+  }
+  return { ...base, history: [] };
 }
 
 export function getAllTrustData(): TrustData[] {
-  // Skip auto-discovered stubs (needsReview / null isin) — they can't be priced
-  // and have no fundamentals yet, so they must not reach the UI.
-  return trusts
-    .filter((t) => t.isin && !(t as any).needsReview)
-    .map((t) => getTrustData(t.isin)!)
-    .filter(Boolean);
+  return trusts.map((t) => getTrustData(t.isin)!).filter(Boolean);
 }
 
-export function getTrustsByType(type: "REIT" | "InvIT"): TrustData[] {
-  return getAllTrustData().filter((d) => d.trust.type === type && d.trust.isin);
+export function getTrustsByType(type: TrustType): TrustData[] {
+  return getAllTrustData().filter((d) => d.trust.type === type);
+}
+
+/**
+ * Safely read candidate/pipeline/excluded trusts from data/candidates.json.
+ * Never throws if data/candidates.json has not been generated yet.
+ */
+export function getCandidates(
+  statusFilter?: CandidateStatus | CandidateStatus[]
+): CandidateTrust[] {
+  try {
+    const filePath = join(process.cwd(), "data", "candidates.json");
+    if (!existsSync(filePath)) return [];
+    const parsed = JSON.parse(readFileSync(filePath, "utf8")) as CandidatesFile | CandidateTrust[];
+    const list = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed?.candidates)
+      ? parsed.candidates
+      : [];
+    if (!statusFilter) return list;
+    const allowed = Array.isArray(statusFilter) ? statusFilter : [statusFilter];
+    return list.filter((c) => allowed.includes(c.status));
+  } catch {
+    return [];
+  }
+}
+
+export function getPipelineCandidates(): CandidateTrust[] {
+  return getCandidates("pipeline");
+}
+
+export interface TrustClassificationMeta {
+  label: string;
+  shortLabel: string;
+  circularRef: string;
+  effectiveDate: string;
+  note: string;
+}
+
+/** SEBI regulatory classification metadata (Nov 2025 REIT equity-related circular). */
+export function getTrustClassification(type: TrustType): TrustClassificationMeta {
+  if (type === "REIT") {
+    return {
+      label: "Equity-Related Hybrid (SEBI Nov 2025)",
+      shortLabel: "Equity-Related",
+      circularRef: "SEBI/HO/24/13/12(1)2025-IMD-POD-2/I/157/2025",
+      effectiveDate: "2026-01-01",
+      note: "Reclassified as equity-related for Mutual Funds & SIFs from 1 Jan 2026 (eligible for equity indices from 1 Jul 2026).",
+    };
+  }
+  return {
+    label: "Hybrid InvIT",
+    shortLabel: "Hybrid",
+    circularRef: "SEBI/HO/DDHS-PoD-2/P/CIR/2025/99",
+    effectiveDate: "2025-07-11",
+    note: "Hybrid infrastructure investment trust (not included in the REIT equity-related reclassification).",
+  };
 }

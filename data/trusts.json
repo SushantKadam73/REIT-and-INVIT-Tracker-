@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "asOf": "2026-09-07",
-  "source": "BSE India public API + official trust IR pages",
+  "version": "2.0.0",
+  "asOf": "2026-12-15",
+  "source": "Verified SEBI registries (intmId=42 REITs, intmId=20 InvITs), NSE/BSE listing circulars & issuer IR disclosures (lotSize=1 retail cohort only).",
   "universe": [
     {
       "isin": "INE041025011",
@@ -11,8 +11,14 @@
       "type": "REIT",
       "sector": "Office",
       "sponsor": "Embassy Group + Blackstone",
-      "listedDate": "2019-04-02",
-      "lotSize": 1
+      "listedDate": "2019-04-01",
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/17-18/0001",
+      "subSector": "Office",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": "India's first listed REIT (listed 2019-04-01; corrected from seed 2019-04-02)."
     },
     {
       "isin": "INE0CCU25019",
@@ -23,7 +29,13 @@
       "sector": "Office",
       "sponsor": "K Raheja Corp + Blackstone",
       "listedDate": "2020-08-07",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/19-20/0003",
+      "subSector": "Office",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE0FDU25010",
@@ -34,7 +46,13 @@
       "sector": "Office",
       "sponsor": "Brookfield",
       "listedDate": "2021-02-16",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/20-21/0004",
+      "subSector": "Office",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE0NDH25011",
@@ -45,7 +63,13 @@
       "sector": "Retail",
       "sponsor": "Blackstone",
       "listedDate": "2023-05-19",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/22-23/0004",
+      "subSector": "Retail",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE1JAR25012",
@@ -56,7 +80,13 @@
       "sector": "Office",
       "sponsor": "Sattva Group + Blackstone",
       "listedDate": "2025-08-18",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/24-25/0006",
+      "subSector": "Office",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": "SEBI registry displays former name Office Realty Trust."
     },
     {
       "isin": "INE2OVN25015",
@@ -67,7 +97,13 @@
       "sector": "Office",
       "sponsor": "Bagmane Group",
       "listedDate": "2026-05-14",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/REIT/25-26/0007",
+      "subSector": "Office",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE183W23014",
@@ -78,7 +114,13 @@
       "sector": "Toll Roads",
       "sponsor": "IRB Infrastructure",
       "listedDate": "2017-05-18",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/InvIT/15-16/0001",
+      "subSector": "BOT Toll & HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE219X23014",
@@ -89,7 +131,13 @@
       "sector": "Power Transmission",
       "sponsor": "KKR + Sterlite Power",
       "listedDate": "2017-06-06",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": null,
+      "subSector": "Power Transmission / Solar / BESS",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE0GGX23010",
@@ -100,7 +148,13 @@
       "sector": "Power Transmission",
       "sponsor": "Power Grid Corporation of India",
       "listedDate": "2021-05-14",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": null,
+      "subSector": "Power Transmission (ISTS)",
+      "isRoadInvit": false,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE0NHL23019",
@@ -110,8 +164,14 @@
       "type": "InvIT",
       "sector": "Toll Roads (HAM)",
       "sponsor": "G R Infraprojects",
-      "listedDate": "2024-03-06",
-      "lotSize": 1
+      "listedDate": "2024-03-12",
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": null,
+      "subSector": "HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": "Formerly Bharat Highways InvIT. Q2 FY27 presentation confirms NSE/BSE listing date 2024-03-12 (updated from seed 2024-03-06)."
     },
     {
       "isin": "INE0Z8Z23013",
@@ -122,7 +182,13 @@
       "sector": "Infrastructure",
       "sponsor": "Capital Infra",
       "listedDate": "2025-01-17",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/InvIT/23-24/0029",
+      "subSector": "HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": "ISIN INE0Z8Z23013 confirmed against data/history/INE0Z8Z23013.json and Q2 FY27 board-meeting filing."
     },
     {
       "isin": "INE1UA823019",
@@ -133,7 +199,13 @@
       "sector": "Highways",
       "sponsor": "Alpha Alternatives",
       "listedDate": "2025-10-16",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/InvIT/24-25/0031",
+      "subSector": "HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": null
     },
     {
       "isin": "INE2PB023011",
@@ -144,7 +216,13 @@
       "sector": "Highways",
       "sponsor": "NHAI",
       "listedDate": "2026-03-24",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": "IN/InvIT/25-26/0034",
+      "subSector": "Toll Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": "Verified NSE circular NSE/CML/73411."
     },
     {
       "isin": "INE2Q7823014",
@@ -155,7 +233,13 @@
       "sector": "Infrastructure",
       "sponsor": "Citius",
       "listedDate": "2026-04-29",
-      "lotSize": 1
+      "lotSize": 1,
+      "privateListedDate": null,
+      "sebiRegNo": null,
+      "subSector": "Toll & Annuity/HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": "Citius TransNet Investment Trust (EAAA TransInfra Managers)."
     },
     {
       "isin": "INE0NR623014",
@@ -166,175 +250,13 @@
       "sector": "Toll Roads",
       "sponsor": "Cube Highways",
       "listedDate": "2026-07-31",
-      "lotSize": 1
-    },
-    {
-      "isin": null,
-      "nseSymbol": "VERTIS",
-      "bseCode": null,
-      "name": "VERTIS",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
       "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "16-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "INTERISE",
-      "bseCode": null,
-      "name": "INTERISE",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "16-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "NXT-INFRA",
-      "bseCode": null,
-      "name": "NXT-INFRA",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "10-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "SHREMINVIT",
-      "bseCode": null,
-      "name": "SHREMINVIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "18-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "IRBIT",
-      "bseCode": null,
-      "name": "IRBIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "21-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "ROADSTAR",
-      "bseCode": null,
-      "name": "ROADSTAR",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "22-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "NDRINVIT",
-      "bseCode": null,
-      "name": "NDRINVIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "22-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "SEITINVIT",
-      "bseCode": null,
-      "name": "SEITINVIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "23-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "ANZEN",
-      "bseCode": null,
-      "name": "ANZEN",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "24-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "OSEINTRUST",
-      "bseCode": null,
-      "name": "OSEINTRUST",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "28-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "NHIT",
-      "bseCode": null,
-      "name": "NHIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "28-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
-    },
-    {
-      "isin": null,
-      "nseSymbol": "TVSINVIT",
-      "bseCode": null,
-      "name": "TVSINVIT",
-      "type": null,
-      "sector": null,
-      "sponsor": null,
-      "listedDate": null,
-      "lotSize": 1,
-      "needsReview": true,
-      "firstSeen": "29-Sep-202",
-      "note": "Auto-discovered from NSE invitsreits feed — fill in ISIN/BSE/type before prices can refresh."
+      "privateListedDate": "2023-04-19",
+      "sebiRegNo": "IN/INVIT/22-23/0022",
+      "subSector": "Toll, Annuity & HAM Roads",
+      "isRoadInvit": true,
+      "status": "approved",
+      "note": "Originally listed privately on 2023-04-19; public OFS / retail availability from 2026-07-31."
     }
   ]
 }

@@ -7,7 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 export const metadata: Metadata = {
   title: "REIT & InvIT Tracker — India",
   description:
-    "Minimal, honest tracker for Indian REITs and InvITs. EOD prices, distribution history, tax-aware yields, portfolio simulator. No live prices, no clutter.",
+    "Educational tracker for Indian public REITs and InvITs: component-level distribution history, dated NAV & NDCF coverage, TY 2026-27 tax simulator, and browser-local cash-flow modeler.",
 };
 
 export default function RootLayout({
@@ -20,7 +20,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col">
         <ThemeProvider>
           <Header />
-          <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6">
+          <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6">
             {children}
           </main>
           <Footer />
