@@ -1,34 +1,22 @@
 [
   {
-    "symbol": "MINDSPACE",
-    "date": "2026-11-02",
-    "desc": "Mindspace Business Parks REIT has submitted to the Exchange, inter alia, distribution, financial results and statements for the quarter and half year ended September 30, 2026.",
-    "pdfUrl": "https://nsearchives.nseindia.com/corporate/MINDSPACE_02112026172540_Outcome_BM_November_02_2026.pdf",
-    "seq_id": "106840007",
-    "queuedAt": "2026-11-02T21:42:51.377Z"
+    "symbol": "NXST",
+    "date": "2026-12-15",
+    "desc": "Nexus Select Trust has informed the Exchange about Outcome of Board Meeting",
+    "docType": "distribution",
+    "pdfUrl": "https://nsearchives.nseindia.in/obj/latest/corporates/announcements/NXST/NXST_15122026172417_NXST_Acquisition.pdf",
+    "seq_id": "106887619",
+    "queuedAt": "2026-12-16T05:56:33.738Z",
+    "attempts": 1
   },
   {
-    "symbol": "CITIUSINVT",
-    "date": "2026-11-06",
-    "desc": "Citius TransNet Investment Trust has informed the Exchange regarding 'Clarification with respect to the Distribution Breakup of Citius TransNet Investment Trust in relation to the quarter ended September 30, 2026'.",
-    "pdfUrl": "https://nsearchives.nseindia.com/corporate/CITIUSINVT_06112026164124_DistributionLetter.pdf",
-    "seq_id": "106850738",
-    "queuedAt": "2026-11-06T19:24:38.749Z"
-  },
-  {
-    "symbol": "RIIT",
-    "date": "2026-11-13",
-    "desc": "Raajmarg Infra Investment Trust has informed the Exchange regarding 'Intimation regarding completion of payment of Distribution to Unitholders of Raajmarg Infra Investment Trust for the quarter ended September 30, 2026'.",
-    "pdfUrl": "https://nsearchives.nseindia.com/corporate/RIIT_13112026183616_SE_Intimation_Distribution_Sept_26.pdf",
-    "seq_id": "106859492",
-    "queuedAt": "2026-11-13T19:40:13.298Z"
-  },
-  {
-    "symbol": "IRBINVIT",
-    "date": "2026-11-26",
-    "desc": "IRB InvIT Fund has informed the Exchange about the proposal for utilisation of external borrowings availed and/or proposed to be availed towards funding major maintenance expenses of the road projects held by the Trust through its Project SPVs and for addition of payments made towards such major maintenance expenses, to the extent funded through external borrowings, while computing Net Distributable Cash Flows.",
-    "pdfUrl": "https://nsearchives.nseindia.in/obj/latest/corporates/announcements/IRBINVIT/IRBINVIT_26112026122235_OutcomeofBM_sd.pdf",
-    "seq_id": "106871512",
-    "queuedAt": "2026-11-26T21:29:36.779Z"
+    "symbol": "CUBEINVIT",
+    "date": "2026-12-14",
+    "desc": "Cube Highways Trust has informed the Exchange regarding Outcome of Board Meeting held on December 14, 2026.",
+    "docType": "distribution",
+    "pdfUrl": "https://nsearchives.nseindia.in/corporate/CUBEINVIT_14122026190013_OutcomeofBM-Pref.pdf",
+    "seq_id": "106886582",
+    "queuedAt": "2026-12-16T05:56:33.738Z",
+    "attempts": 1
   }
 ]
