@@ -7,7 +7,7 @@
     "pdfUrl": "https://nsearchives.nseindia.in/obj/latest/corporates/announcements/NXST/NXST_15122026172417_NXST_Acquisition.pdf",
     "seq_id": "106887619",
     "queuedAt": "2026-12-16T05:56:33.738Z",
-    "attempts": 1
+    "attempts": 2
   },
   {
     "symbol": "CUBEINVIT",
@@ -17,6 +17,6 @@
     "pdfUrl": "https://nsearchives.nseindia.in/corporate/CUBEINVIT_14122026190013_OutcomeofBM-Pref.pdf",
     "seq_id": "106886582",
     "queuedAt": "2026-12-16T05:56:33.738Z",
-    "attempts": 1
+    "attempts": 2
   }
 ]

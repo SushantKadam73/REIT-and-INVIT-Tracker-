@@ -2,14 +2,15 @@
   {
     "type": "ir-sync-failed",
     "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
-    "at": "2026-12-16T05:56:40.855Z",
-    "key": "ir-sync-failed::INDIGRID"
+    "at": "2026-12-16T21:02:24.268Z",
+    "key": "ir-sync-failed::INDIGRID",
+    "count": 2
   },
   {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-16T05:56:56.476Z",
+    "at": "2026-12-16T21:02:40.156Z",
     "key": "missing-token",
-    "count": 2
+    "count": 4
   }
 ]
