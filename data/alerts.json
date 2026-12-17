@@ -2,15 +2,27 @@
   {
     "type": "ir-sync-failed",
     "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
-    "at": "2026-12-16T21:02:24.268Z",
+    "at": "2026-12-17T17:55:29.828Z",
     "key": "ir-sync-failed::INDIGRID",
-    "count": 2
+    "count": 3
+  },
+  {
+    "type": "parse-failed",
+    "message": "NXST: dropped after 3 attempts — could not extract valid quarter/totalDPU from https://nsearchives.nseindia.in/obj/latest/corporates/announcements/NXST/NXST_15122026172417_NXST_Acquisition.pdf",
+    "at": "2026-12-17T17:55:43.331Z",
+    "key": "parse-failed::NXST::https://nsearchives.nseindia.in/obj/latest/corporates/announcements/NXST/NXST_15122026172417_NXST_Acquisition.pdf"
+  },
+  {
+    "type": "parse-failed",
+    "message": "CUBEINVIT: dropped after 3 attempts — could not extract valid quarter/totalDPU from https://nsearchives.nseindia.in/corporate/CUBEINVIT_14122026190013_OutcomeofBM-Pref.pdf",
+    "at": "2026-12-17T17:55:44.208Z",
+    "key": "parse-failed::CUBEINVIT::https://nsearchives.nseindia.in/corporate/CUBEINVIT_14122026190013_OutcomeofBM-Pref.pdf"
   },
   {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-16T21:02:40.156Z",
+    "at": "2026-12-17T17:55:44.264Z",
     "key": "missing-token",
-    "count": 4
+    "count": 6
   }
 ]
