@@ -19,10 +19,16 @@
     "count": 4
   },
   {
+    "type": "ir-sync-failed",
+    "message": "ANANTAM: IR table sync failed (fetch failed) — kept existing data.",
+    "at": "2026-12-21T21:04:01.472Z",
+    "key": "ir-sync-failed::ANANTAM"
+  },
+  {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-18T17:43:06.926Z",
+    "at": "2026-12-21T21:04:15.575Z",
     "key": "missing-token",
-    "count": 8
+    "count": 10
   }
 ]
