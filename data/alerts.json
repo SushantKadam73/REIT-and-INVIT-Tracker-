@@ -13,22 +13,28 @@
   },
   {
     "type": "ir-sync-failed",
-    "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
-    "at": "2026-12-18T17:42:53.931Z",
-    "key": "ir-sync-failed::INDIGRID",
-    "count": 4
-  },
-  {
-    "type": "ir-sync-failed",
     "message": "ANANTAM: IR table sync failed (fetch failed) — kept existing data.",
     "at": "2026-12-21T21:04:01.472Z",
     "key": "ir-sync-failed::ANANTAM"
   },
   {
+    "type": "ir-sync-failed",
+    "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
+    "at": "2026-12-22T19:18:43.559Z",
+    "key": "ir-sync-failed::INDIGRID",
+    "count": 5
+  },
+  {
+    "type": "parse-failed",
+    "message": "EMBASSY: dropped after 3 attempts — could not extract valid quarter/totalDPU from https://nsearchives.nseindia.in/corporate/EMBASSY_18122026104142_EmbassyREITOutcomeofBMDecember182026.pdf",
+    "at": "2026-12-22T19:18:55.933Z",
+    "key": "parse-failed::EMBASSY::https://nsearchives.nseindia.in/corporate/EMBASSY_18122026104142_EmbassyREITOutcomeofBMDecember182026.pdf"
+  },
+  {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-21T21:04:15.575Z",
+    "at": "2026-12-22T19:18:55.997Z",
     "key": "missing-token",
-    "count": 10
+    "count": 12
   }
 ]
