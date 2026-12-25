@@ -31,10 +31,16 @@
     "count": 7
   },
   {
+    "type": "discover-failed",
+    "message": "NSE invitsreits feed failed: NSE feed -> HTTP 403",
+    "at": "2026-12-25T18:43:10.830Z",
+    "key": "discover-failed"
+  },
+  {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-24T18:44:30.120Z",
+    "at": "2026-12-25T18:43:29.866Z",
     "key": "missing-token",
-    "count": 16
+    "count": 18
   }
 ]
