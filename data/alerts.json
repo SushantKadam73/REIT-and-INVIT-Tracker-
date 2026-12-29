@@ -31,16 +31,22 @@
   },
   {
     "type": "ir-sync-failed",
+    "message": "PGINVIT: IR table sync failed (GET https://www.pginvit.in/distribution.aspx -> HTTP 404) — kept existing data.",
+    "at": "2026-12-29T19:57:00.676Z",
+    "key": "ir-sync-failed::PGINVIT"
+  },
+  {
+    "type": "ir-sync-failed",
     "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
-    "at": "2026-12-28T22:26:15.441Z",
+    "at": "2026-12-29T19:57:01.726Z",
     "key": "ir-sync-failed::INDIGRID",
-    "count": 8
+    "count": 9
   },
   {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-28T22:26:26.061Z",
+    "at": "2026-12-29T19:57:14.581Z",
     "key": "missing-token",
-    "count": 20
+    "count": 22
   }
 ]
