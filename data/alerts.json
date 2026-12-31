@@ -30,30 +30,30 @@
     "key": "discover-failed"
   },
   {
-    "type": "ir-sync-failed",
-    "message": "PGINVIT: IR table sync failed (GET https://www.pginvit.in/distribution.aspx -> HTTP 404) — kept existing data.",
-    "at": "2026-12-30T23:32:04.007Z",
-    "key": "ir-sync-failed::PGINVIT",
-    "count": 2
-  },
-  {
-    "type": "ir-sync-failed",
-    "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
-    "at": "2026-12-30T23:32:05.162Z",
-    "key": "ir-sync-failed::INDIGRID",
-    "count": 10
-  },
-  {
     "type": "parse-failed",
     "message": "CAPINVIT: dropped after 3 attempts — could not extract valid quarter/totalDPU from https://nsearchives.nseindia.in/corporate/CAPINVIT_28122026161509_OutcomeOfBM.pdf",
     "at": "2026-12-30T23:32:16.387Z",
     "key": "parse-failed::CAPINVIT::https://nsearchives.nseindia.in/corporate/CAPINVIT_28122026161509_OutcomeOfBM.pdf"
   },
   {
+    "type": "ir-sync-failed",
+    "message": "PGINVIT: IR table sync failed (GET https://www.pginvit.in/distribution.aspx -> HTTP 404) — kept existing data.",
+    "at": "2026-12-31T19:49:24.814Z",
+    "key": "ir-sync-failed::PGINVIT",
+    "count": 3
+  },
+  {
+    "type": "ir-sync-failed",
+    "message": "INDIGRID: IR table sync failed (GET https://www.indigrid.co.in/investor/unit-information/ -> HTTP 403) — kept existing data.",
+    "at": "2026-12-31T19:49:25.903Z",
+    "key": "ir-sync-failed::INDIGRID",
+    "count": 11
+  },
+  {
     "type": "missing-token",
     "message": "UPSTOX_ANALYTICS_TOKEN / UPSTOX_API_KEY is not set — skipping fundamentals cross-check.",
-    "at": "2026-12-30T23:32:16.447Z",
+    "at": "2026-12-31T19:49:35.952Z",
     "key": "missing-token",
-    "count": 24
+    "count": 26
   }
 ]
